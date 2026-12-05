@@ -17,6 +17,10 @@ def fetch_excuse() -> str:
     line = text.strip()
     if not line or "\n" in line:
         raise ValueError("entry.txt must hold exactly one line of text")
+    if len(line.split()) > 30:
+        raise ValueError("excuse must be at most 30 words")
+    if len(line.encode("utf-8")) > 140:
+        raise ValueError("excuse must be at most 140 UTF-8 characters")
     return line
 
 
